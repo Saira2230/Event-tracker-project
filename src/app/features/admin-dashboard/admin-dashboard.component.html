@@ -1,0 +1,60 @@
+<h2 class="text-center mt-5">Welcome Admin</h2>
+<button class="btn btn-danger mt-3" (click)="logout()">Logout</button>
+<div class="dashboard-section">
+<app-donut-chart 
+  [chartData]="eventStatusSummary" 
+  title="Event status Breakdown" 
+  (segmentClick)="filterByStatus($event)">
+</app-donut-chart>
+</div>
+<div class="dashboard-section">
+<h3>Event-wise Participation</h3>
+<app-bar-chart 
+  [chartData]="eventParticipationChartData" 
+  title="Event Participation"
+  (barClick)=" filterByEvent($event)">
+</app-bar-chart>
+</div>
+
+<button class="btn btn-primary" (click)="router.navigate(['/admin/events'])">
+  Manage Events
+</button>
+
+
+
+<!-- Filter clear button -->
+<button 
+  *ngIf="filterActive" 
+  class="btn btn-link" 
+  (click)="clearFilter()">
+  Clear Filter
+</button>
+
+<!-- No results message when filter/search yields nothing -->
+<div *ngIf="filteredUserEventStats.length === 0 && !loading" class="text-danger mb-2">
+  No users match the selected criteria{{ currentFilter ? ' ("' + currentFilter + '")' : '' }}.
+</div>
+<div class="table-responsive">
+<table class="table table-bordered mt-4" *ngIf="filteredUserEventStats.length > 0">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Event Title</th>
+      <th>Event Type</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let stat of filteredUserEventStats">
+      <td>{{ stat.email }}</td>
+      <td>{{ stat.role }}</td>
+      <td>{{ stat.eventTitle }}</td>
+      <td>{{ stat.eventType }}</td>
+      <td>{{ stat.status }}</td>
+      <td>{{ stat.eventDate | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>
+</div>

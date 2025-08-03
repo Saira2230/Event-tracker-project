@@ -1,0 +1,21 @@
+.legend {
+  display: flex;
+  gap: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+
+  .legend-color {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+  }
+
+  .attended {
+    background-color: steelblue;
+  }
+
+  .completed {
+    background-color: orange;
+  }
+}

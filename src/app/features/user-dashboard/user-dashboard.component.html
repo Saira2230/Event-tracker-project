@@ -1,0 +1,97 @@
+<h2 class="text-center mt-5">Welcome User</h2>
+
+<button class="btn btn-danger mt-3" (click)="logout()">Logout</button>
+
+
+<!-- Loading Indicator -->
+<div *ngIf="loading">
+  <p>Loading events...</p>
+</div>
+
+<!-- No Events -->
+<div *ngIf="!loading && noEvents">
+  <p>No events found for your account yet.</p>
+  <p>Check back later or explore available events.</p>
+</div>
+
+<!-- Charts (only show when events exist) -->
+<div *ngIf="!loading && !noEvents">
+  <div class="dashboard-section">
+  <app-donut-chart [chartData]="totalEventsData"(segmentClick)="filterByTypeOrStatus($event)"
+  title="Total Events Distribution"></app-donut-chart>
+</div>
+  <div class="dashboard-section">
+  <app-donut-chart [chartData]="eventsOverviewData" (segmentClick)="filterByTypeOrStatus($event)" [title]="'Your Events Overview'"></app-donut-chart>
+</div>
+</div>
+<!-- Attendance Summary -->
+<div *ngIf="noAttendanceData && !loading">
+  <p>No attendance data available to display.</p>
+</div>
+<div *ngIf="!noAttendanceData && !loading">
+  <div class="dashboard-section">
+  <app-line-chart [chartData]="attendanceSummaryData" (segmentClick)="filterByMonth($event)" title="Attendance Summary"></app-line-chart>
+</div>
+</div>
+
+<!-- Events Table -->
+<div *ngIf="!loading && !noEvents">
+  <div class="dashboard-section">
+  <h2>Your Events</h2>
+  <table class="table table-bordered mt-4" *ngIf="filteredEvents.length > 0; else noFilteredEvents">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Actions</th>
+        <th>Register</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of filteredEvents">
+        <td data-label="Title">{{event.title}}</td>
+        <td data-label="Type">{{event.type}}</td>
+       <td data-label="Status">
+  <select
+    *ngIf="event.eventUserStatuses && event.eventUserStatuses[currentUserId]"
+    [(ngModel)]="event.eventUserStatuses[currentUserId]"
+    (change)="onStatusChange(event, event.eventUserStatuses[currentUserId])"
+    class="form-select form-select-sm"
+    [disabled]="loading"
+  >
+    <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
+  </select>
+
+  <span *ngIf="!event.eventUserStatuses || !event.eventUserStatuses[currentUserId]">
+    Not Registered
+  </span>
+</td>
+
+        <td data-label="Date">{{event.date | date:'shortDate'}}</td>
+        <td data-label="Location">{{event.location}}</td>
+        <td data-label="Actions">
+          <button class="btn btn-primary btn-sm" (click)="viewEvent(event.id)">View</button>
+        </td>
+        <td data-label="Register">
+          <button *ngIf="!(event.eventUserStatuses && event.eventUserStatuses[currentUserId])"
+                class="btn btn-success btn-sm"
+                (click)="registerForEvent(event)"
+                [disabled]="loading">
+          Register
+        </button>
+        </td>
+        
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="filterActive">
+    <button class="btn btn-link" (click)="clearFilter()">Clear Filter</button>
+  </div>
+</div>
+</div>
+<ng-template #noFilteredEvents>
+  <p>No events match the selected filter.</p>
+</ng-template>

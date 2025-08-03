@@ -1,0 +1,71 @@
+ <div class="card mb-4 shadow-sm p-4">
+ <button class="btn btn-success mb-3" (click)="showAddEventForm = true">
+  + Add New Event
+</button>
+<!-- Event Creation/Editing Form -->
+<form *ngIf="showAddEventForm" (ngSubmit)="onSubmit()" #eventForm="ngForm" novalidate>
+   <div class="mb-3">
+    <input type="text" class="form-control" [(ngModel)]="eventFormModel.title" name="name" placeholder="Event Name" required>
+  </div>
+  <div class="mb-3">
+    
+    <select
+      class="form-select"
+      [(ngModel)]="eventFormModel.type"
+      name="type"
+      required>
+      <option value="" disabled>Select Event Type</option>
+      <option value="Webinar">Webinar</option>
+      <option value="Workshop">Workshop</option>
+      <option value="Meetup">Meetup</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <input type="datetime-local" class="form-control" [(ngModel)]="eventFormModel.date" name="date" required>
+  </div>
+  <div class="mb-3">
+    <input type="text" class="form-control" [(ngModel)]="eventFormModel.location" name="location" placeholder="Location" required>
+  </div>
+  <div class="mb-3">
+    <textarea class="form-control" [(ngModel)]="eventFormModel.description" name="description" placeholder="Description"></textarea>
+  </div>
+<div>
+  <button type="submit" class="btn btn-primary" [disabled]="!eventForm.form.valid">
+    {{ eventFormModel.id ? 'Update' : 'Create' }} Event
+  </button>
+  <button type="button" class="btn btn-secondary ml-2" (click)="resetForm()">Cancel</button>
+  </div>
+</form>
+
+<!-- Events Table -->
+ <div class="card shadow-sm p-4">
+ <div class="table-responsive">
+<table class="table table-bordered table-hover mb-0">
+  <thead class="thead-light">
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Date</th>
+      <th>Location</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let ev of events">
+      <td>{{ ev.title }}</td>
+    <td>{{ ev.type }}</td>
+      <td>{{ ev.date | date:'medium' }}</td>
+      <td>{{ ev.location }}</td>
+      <td>{{ ev.description }}</td>
+      <td class="text-center">
+        <button class="btn btn-info btn-sm" (click)="viewEvent(ev)" title="View Event"> <i class="bi bi-eye"></i></button>
+        <button class="btn btn-warning btn-sm" (click)="editEvent(ev)" title="Edit Event"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-danger btn-sm" (click)="deleteEvent(ev.id)" title="Delete Event"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<a [routerLink]="['/admin-dashboard']" routerLinkActive="router-link-active" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>

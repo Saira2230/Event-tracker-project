@@ -1,0 +1,45 @@
+<div *ngIf="loading"class="loading-spinner d-flex justify-content-center align-items-center" style="min-height: 300px;">
+  <!-- <p>Loading event details...</p> -->
+   <div class="spinner-border text-primary" role="status">
+     <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<div *ngIf="error && !loading" class="alert alert-danger text-center mt-4">
+  {{ error }}
+</div>
+
+<div *ngIf="!loading && event" class="event-card mx-auto mt-5">
+  <h2 class="event-title text-primary mb-3">{{ event.title }}</h2>
+   <div class="row">
+    <div class="col-md-6 mb-2">
+      <span class="fw-bold">Type:</span> {{ event.type || 'N/A' }}
+    </div>
+    <div class="col-md-6 mb-2">
+      <span class="fw-bold">Status:</span>
+      <span class="badge bg-info text-dark mx-1">{{ event.status }}</span>
+    </div>
+    <div class="col-md-6 mb-2">
+      <span class="fw-bold">Date:</span> {{ event.date | date:'medium' }}
+    </div>
+    <div class="col-md-6 mb-2">
+      <span class="fw-bold">Location:</span> {{ event.location || 'N/A' }}
+    </div>
+    <div class="col-12 mb-2">
+      <span class="fw-bold">Description:</span> {{ event.description || 'N/A' }}
+    </div>
+    
+  </div>
+  <div class="mb-3 mt-3">
+  <label for="userStatus"><strong> Change Status:</strong></label>
+  <select id=" userStatus"  class="form-select w-auto d-inline-block" [(ngModel)]="selectedStatus" (change)="saveStatus()" [disabled]="saving">
+ <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
+  </select>
+  <span *ngIf="saving" class="spinner-border spinner-border-sm text-primary ms-2"></span>
+  </div>
+  <div *ngIf="successMsg" class="alert alert-success py-1 px-2">{{ successMsg }}</div>
+  <div *ngIf="errorMsg" class="alert alert-danger py-1 px-2">{{ errorMsg }}</div>
+
+  <button (click)="backToDashboard()" class="btn btn-secondary mt-3">Back to Dashboard</button>
+</div>
+

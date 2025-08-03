@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f6f8fb;
+  padding: 2rem 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.event-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(40, 60, 150, 0.10);
+  max-width: 500px;
+  padding: 32px 24px 24px 24px;
+  margin-bottom: 2rem;
+}
+
+.event-title {
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+  color: #2b386f;
+}
+
+label.form-label {
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  font-size: 1rem;
+  padding: 0.4em 0.7em;
+}
+
+.loading-spinner {
+  min-height: 200px;
+}
+
+@media (max-width: 575.98px) {
+  .event-card {
+    padding: 16px 6px;
+    max-width: 100%;
+  }
+  .event-title {
+    font-size: 1.25rem;
+  }
+}

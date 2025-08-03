@@ -1,0 +1,138 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@example.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "email": "user@example.com",
+      "password": "user123",
+      "role": "user"
+    },
+    {
+      "id": "3",
+      "email": "abc@example.com",
+      "password": "abc123",
+      "role": "user"
+    },
+    {
+      "id": "4",
+      "email": "student@example.com",
+      "password": "pass456",
+      "role": "user"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "title": "Intro to Angular",
+      "type": "Webinar",
+      "date": "2025-07-10T10:00:00Z",
+      "location": "Online",
+      "description": "Getting started with Angular.",
+      "eventUserStatuses": {
+        "1": "Registered",
+        "2": "Pending",
+        "3": "Completed"
+      },
+      "status": "Pending"
+    },
+    {
+      "id": "2",
+      "title": "Advanced D3.js Workshop",
+      "type": "Workshop",
+      "date": "2025-07-15T13:00:00Z",
+      "location": "Delhi",
+      "description": "Hands-on D3.js data viz.",
+      "eventUserStatuses": {
+        "1": "Pending",
+        "2": "Pending",
+        "3": "Completed",
+        "4": "Registered"
+      }
+    },
+    {
+      "id": "3",
+      "title": "Monthly Dev Meetup",
+      "type": "Meetup",
+      "date": "2025-07-20T18:00:00Z",
+      "location": "Bangalore",
+      "description": "Network and discuss projects.",
+      "eventUserStatuses": {
+        "1": "Completed",
+        "2": "Attended",
+        "4": "Completed"
+      }
+    },
+    {
+      "id": "4",
+      "title": "Final Project Presentation",
+      "type": "Workshop",
+      "date": "2025-07-05T15:00:00Z",
+      "location": "Online",
+      "description": "Present your final results.",
+      "eventUserStatuses": {
+        "1": "Attended",
+        "2": "Completed",
+        "3": "Attended"
+      }
+    },
+    {
+      "id": "6",
+      "title": "Docker 101",
+      "type": "Workshop",
+      "date": "2025-08-11T09:00:00Z",
+      "location": "Mumbai",
+      "description": "Containerization with Docker.",
+      "eventUserStatuses": {
+        "2": "Completed"
+      }
+    },
+    {
+      "id": "7",
+      "title": "Productivity Hacks Meetup",
+      "type": "Meetup",
+      "date": "2025-08-20T16:00:00Z",
+      "location": "Kolkata",
+      "description": "Discussions on developer productivity.",
+      "eventUserStatuses": {
+        "2": "Attended",
+        "3": "Completed"
+      }
+    },
+    {
+      "id": "6c7a",
+      "title": "Intro to C",
+      "type": "Webinar",
+      "date": "2025-08-30T16:00",
+      "location": "kerala",
+      "eventUserStatuses": {
+        "2": "Registered"
+      }
+    },
+    {
+      "id": "352a",
+      "title": "intro to html",
+      "type": "Webinar",
+      "date": "2025-08-29T16:04",
+      "location": "kerala",
+      "eventUserStatuses": {
+        "2": "Completed"
+      }
+    },
+    {
+      "id": "2e89",
+      "title": "react",
+      "type": "Webinar",
+      "date": "2025-11-04T16:10",
+      "location": "kerala",
+      "description": "asdfg",
+      "eventUserStatuses": {
+        "2": "Registered"
+      }
+    }
+  ]
+}
